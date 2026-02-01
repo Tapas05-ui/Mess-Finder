@@ -1,0 +1,97 @@
+<%- include('../partials/head') %>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <%- include('../partials/nav') %>
+    
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header Section -->
+        <div class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                Your Favourite Homes
+            </h1>
+            <p class="text-gray-600 text-lg">
+                <%= favouriteList.length %> <%= favouriteList.length === 1 ? 'home' : 'homes' %> saved as favourites
+            </p>
+        </div>
+
+        <% if (favouriteList.length === 0) { %>
+            <!-- Empty State -->
+            <div class="text-center py-16">
+                <svg class="mx-auto h-24 w-24 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">No favourites yet</h3>
+                <p class="text-gray-600 mb-6">Start exploring and save your favorite homes!</p>
+                <a href="/" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200">
+                    Browse Homes
+                </a>
+            </div>
+        <% } else { %>
+            <!-- Homes Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <% favouriteList.forEach(home => { %>
+                    <!-- Card -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                        <!-- Image -->
+                        <div class="relative w-full h-56 overflow-hidden">
+                            <img 
+                                src="<%= home.photo %>" 
+                                alt="<%= home.houseName %>" 
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                            
+                            <!-- Favourite Badge -->
+                            <div class="absolute top-3 right-3">
+                                <div class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg">
+                                    <svg class="inline-block w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                        <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="p-5">
+                            <h2 class="text-xl font-bold text-gray-900 mb-1 truncate">
+                                <%= home.houseName %>
+                            </h2>
+
+                            <p class="text-sm text-gray-600 mb-3 flex items-center">
+                                <svg class="w-4 h-4 mr-1 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                </svg>
+                                <%= home.location %>
+                            </p>
+
+                            <div class="mb-4 pb-4 border-b border-gray-200">
+                                <div class="flex items-baseline">
+                                    <span class="text-2xl font-bold text-red-600">
+                                        ₹<%= home.housePrice %>
+                                    </span>
+                                    <span class="text-gray-600 text-sm ml-1">/ month</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="flex gap-3">
+                                <form action="/user/remove-favourite/<%= home._id %>" method="POST" class="flex-1">
+                                    <button type="submit" class="w-full bg-red-50 hover:bg-red-100 text-red-600 font-semibold py-2.5 px-4 rounded-lg transition duration-200 border border-red-200 hover:border-red-300">
+                                        Remove
+                                    </button>
+                                </form>
+                                <a href="#" class="flex-1">
+                                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-200 shadow-sm hover:shadow-md">
+                                        Book
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </main>
+
+    <!-- Footer Spacing -->
+    <div class="h-16"></div>
+</body>
+</html>

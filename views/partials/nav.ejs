@@ -1,0 +1,83 @@
+<header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 shadow-lg border-b border-slate-200">
+    <nav class="container mx-auto px-4 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo/Brand -->
+            <div class="flex items-center">
+                <a href="/" class="text-2xl font-bold bg-gradient-to-r from-red-500 to-pink-500 bg-clip-text text-transparent hover:from-red-600 hover:to-pink-600 transition-all duration-300">
+                    🏠 AirStay
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Home Link (Always visible) -->
+                <a href="/" class="group relative px-4 py-2 rounded-full font-medium transition-all duration-300 
+                <%= currPage === 'Home' ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-lg' : 'text-slate-700 hover:text-red-500 hover:bg-red-50' %> 
+                hover:shadow-md hover:scale-105 active:scale-95">
+                    <span class="relative z-10">Home</span>
+                </a>
+
+                <% if(isLoggedIn) { %>
+                    <% if(user && user.userType === 'guest') { %>
+                    <!-- Logged In Links -->
+                    <a href="/userhome" class="group relative px-4 py-2 rounded-full font-medium transition-all duration-300 
+                    <%= currPage === 'UserHome' ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-lg' : 'text-slate-700 hover:text-red-500 hover:bg-red-50' %> 
+                    hover:shadow-md hover:scale-105 active:scale-95">
+                        <span class="relative z-10">Dashboard</span>
+                    </a>
+
+                    <a href="/favourite" class="group relative px-4 py-2 rounded-full font-medium transition-all duration-300 
+                    <%= currPage === 'Favourite' ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-lg' : 'text-slate-700 hover:text-red-500 hover:bg-red-50' %> 
+                    hover:shadow-md hover:scale-105 active:scale-95">
+                        <span class="relative z-10">❤️ Favourites</span>
+                    </a>
+
+                    <a href="/booking" class="group relative px-4 py-2 rounded-full font-medium transition-all duration-300 
+                    <%= currPage === 'Booking' ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-lg' : 'text-slate-700 hover:text-red-500 hover:bg-red-50' %> 
+                    hover:shadow-md hover:scale-105 active:scale-95">
+                        <span class="relative z-10">📅 Bookings</span>
+                    </a>
+                    <% } else { %>
+
+                    <a href="/host/add-home" class="group relative px-4 py-2 rounded-full font-medium transition-all duration-300 
+                    <%= currPage === 'AddHome' ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg' : 'text-slate-700 hover:text-emerald-500 hover:bg-emerald-50' %> 
+                    hover:shadow-md hover:scale-105 active:scale-95">
+                        <span class="relative z-10">➕ Add Home</span>
+                    </a>
+
+                    <a href="/host/host-list" class="group relative px-4 py-2 rounded-full font-medium transition-all duration-300 
+                    <%= currPage === 'HostList' ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg' : 'text-slate-700 hover:text-emerald-500 hover:bg-emerald-50' %> 
+                    hover:shadow-md hover:scale-105 active:scale-95">
+                        <span class="relative z-10">🏘️ My Listings</span>
+                    </a>
+                    <% } %>
+                <% } %>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="flex items-center gap-2 ml-auto">
+                <% if(!isLoggedIn) { %>
+                    <!-- Login/Signup (Not logged in) -->
+                    <a href="/login" class="px-5 py-2.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 active:scale-95
+                    <%= currPage === 'Login' ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-lg' : 'text-slate-700 border-2 border-slate-300 hover:border-red-500 hover:text-red-500' %> 
+                    hover:shadow-md">
+                        Login
+                    </a>
+
+                    <a href="/signup" class="px-5 py-2.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 active:scale-95
+                    <%= currPage === 'signup' ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg' : 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-lg hover:from-red-600 hover:to-pink-600' %> 
+                    hover:shadow-xl">
+                        Sign Up
+                    </a>
+                <% } else { %>
+                    <!-- Logout (Logged in) -->
+                    <form action="/logout" method="POST" class="inline">
+                        <button type="submit" class="px-5 py-2.5 rounded-full font-semibold text-white bg-gradient-to-r from-slate-600 to-slate-700 hover:from-slate-700 hover:to-slate-800 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95">
+                            Logout
+                        </button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,113 @@
+<%- include('../partials/head') %>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+    <%- include('../partials/nav') %>
+    
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 px-6">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                Manage Your Homes
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-2">
+                View, edit, and manage all your registered homes in one place
+            </p>
+            <p class="text-sm md:text-base text-blue-200">
+                Keep your listings up-to-date to attract more guests and maximize bookings
+            </p>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- Stats/Info Bar -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-10">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-semibold text-gray-800">
+                        Your Registered Homes
+                    </h2>
+                    <p class="text-gray-600 mt-1">
+                        Total homes: <span class="font-semibold text-blue-600"><%= registerHome.length %></span>
+                    </p>
+                </div>
+                <a href="/host/add-home" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition shadow-md font-semibold">
+                    + Add New Home
+                </a>
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <% if (registerHome.length > 0) { %>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <% registerHome.forEach(home => { %>
+                    <!-- Card -->
+                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+                        <!-- Image -->
+                        <div class="relative w-full h-56 overflow-hidden">
+                            <img 
+                                src="<%= home.photo %>" 
+                                alt="<%= home.houseName %>" 
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
+                                <span class="text-yellow-500 text-lg">⭐</span>
+                                <span class="font-semibold text-gray-800"><%= home.rating %></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2 truncate">
+                                <%= home.houseName %>
+                            </h3>
+
+                            <p class="text-sm text-gray-500 mb-4 flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <%= home.location %>
+                            </p>
+
+                            <div class="mb-4 pb-4 border-b border-gray-200">
+                                <span class="text-2xl font-bold text-red-500">
+                                    ₹<%= home.housePrice %>
+                                </span>
+                                <span class="text-gray-500 text-sm"> / month</span>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-3">
+                                <a href="/host/edit-home/<%=home._id%>?editing=true" 
+                                   class="flex-1 text-center bg-blue-600 text-white py-2.5 rounded-lg hover:bg-blue-700 transition font-medium shadow-sm">
+                                    Edit
+                                </a>
+                                <form action="/host/delete-home/<%=home._id%>" method="POST" class="flex-1">
+                                    <button type="submit" 
+                                            onclick="return confirm('Are you sure you want to delete this property?')"
+                                            class="w-full text-center bg-red-600 text-white py-2.5 rounded-lg hover:bg-red-700 transition font-medium shadow-sm">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <!-- Empty State -->
+            <div class="text-center py-20">
+                <div class="mb-6">
+                    <svg class="mx-auto h-24 w-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-2">No properties yet</h3>
+                <p class="text-gray-600 mb-6">Start by adding your first property to get bookings!</p>
+                <a href="/host/add-home" class="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition shadow-md font-semibold">
+                    Add Your First Home
+                </a>
+            </div>
+        <% } %>
+    </main>
+
+</body>
+</html>
